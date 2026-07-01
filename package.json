@@ -1,0 +1,29 @@
+{
+	"name": "codex-gw",
+	"version": "0.1.0",
+	"description": "CLI-only Codex Desktop gateway for native GPT pass-through and custom OpenAI-compatible providers.",
+	"type": "module",
+	"bin": {
+		"codex-gw": "dist/src/cli.js"
+	},
+	"scripts": {
+		"build": "tsc",
+		"test": "npm run build && node --test dist/test/*.js",
+		"start": "node dist/src/cli.js serve",
+		"check": "biome check --write",
+		"format": "biome format --write"
+	},
+	"dependencies": {
+		"commander": "^14.0.2",
+		"ws": "^8.21.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.1",
+		"@types/node": "^22.19.19",
+		"@types/ws": "^8.18.1",
+		"typescript": "^5.9.3"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}
